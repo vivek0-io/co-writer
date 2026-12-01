@@ -1,0 +1,177 @@
+"""Local CLI for drafting projects, skill bundles and book exports."""
+import argparse
+import io
+import re
+from html import escape
+from importlib.resources import files
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile, ZIP_DEFLATED
+
+from . import memory
+
+
+def init(root, language="hi"):
+    root = root.absolute()
+    if root.exists():
+        raise ValueError(f"Already exists: {root}")
+    with TemporaryDirectory(dir=root.parent) as tmp:
+        draft = Path(tmp) / "project"
+        for name in ("chapters", "storyboard", "illustrations", ".co-writer"):
+            (draft / name).mkdir(parents=True)
+        (draft / "story-bible.md").write_text(
+            f"# {root.name}\n\n## लॉगलाइन\n\n## किरदार और आवाज़\n\n## दुनिया और सुराग\n\n## चैप्टर प्लान\n", "utf-8")
+        (draft / "copyright.md").write_text(
+            "© [साल / Year] [अधिकारधारक / Rights holder]\n\n"
+            "यह एक काल्पनिक कहानी है।\n\nThis is a work of fiction.\n", "utf-8")
+        if language == "en":
+            (draft / "story-bible.md").write_text(
+                f"# {root.name}\n\n## Logline\n\n## Characters and voices\n\n## World and clues\n\n## Chapter outline\n", "utf-8")
+            (draft / "copyright.md").write_text(
+                "© [Year] [Rights holder]\n\nThis is a work of fiction.\n", "utf-8")
+        memory.store(draft / ".co-writer/memory.json", memory.initial(root.name, language))
+        draft.rename(root)
+
+
+def skill_zip(path):
+    assets = files("co_writer_skill")
+    docs = [("SKILL.md", assets.joinpath("SKILL.md"))]
+    docs.extend(("references/" + p.name, p) for p in assets.joinpath("references").iterdir()
+                if p.name.endswith(".md"))
+    buffer = io.BytesIO()
+    with ZipFile(buffer, "w", ZIP_DEFLATED) as archive:
+        for name, source in sorted(docs):
+            archive.writestr("co-writer/" + name, source.read_bytes())
+    memory.atomic(path, buffer.getvalue())
+
+
+def section_key(name):
+    if name.lower() in ("prologue", "प्रोलॉग"):
+        return (0, ())
+    if name.lower() in ("epilogue", "एपिलॉग"):
+        return (2, ())
+    return (1, tuple((0, int(s)) if s.isdigit() else (1, s.casefold())
+                     for s in re.split(r"(\d+)", name)))
+
+
+def manuscript(root, state):
+    """Prefer accepted text refs; standalone chapter files are supported before tracking."""
+    folder = (root / "chapters").resolve()
+    volume = state["cursor"]["volume"]
+    sections = {}
+    if state["beats"] or state["pending"]:
+        for beat in sorted(state["beats"], key=lambda item: item["at"]["beat"]):
+            at = beat["at"]
+            if at["volume"] != volume:
+                continue
+            path = (root / beat["text_ref"]).resolve()
+            if not path.is_relative_to(folder) or not path.is_file():
+                raise ValueError(f"Missing local accepted text: {beat['text_ref']}")
+            sections.setdefault(at["section"], []).append(path)
+    else:
+        for path in folder.glob("*.md"):
+            sections[path.stem] = [path]
+    order = {item["section"]: i for i, item in enumerate(state["bible"]["outline"])
+             if item["volume"] == volume}
+    result = []
+    for name in sorted(sections, key=lambda n: (order.get(n, len(order)), section_key(n))):
+        title = name
+        parts = []
+        for i, path in enumerate(sections[name]):
+            text = path.read_text("utf-8").strip()
+            if text.startswith("# "):
+                heading, _, text = text.partition("\n")
+                if i == 0:
+                    title = heading[2:].strip()
+            if not text.strip() or "[VOLUME MEMORY BLOCK]" in text or re.search(r"(?m)^Continue\?\s*$", text):
+                raise ValueError(f"Expected clean manuscript prose: {path.name}")
+            parts.append(text.strip())
+        result.append((title, "\n\n".join(parts)))
+    return result
+
+
+def export(root, state, fmt):
+    chapters = manuscript(root, state)
+    if not chapters:
+        raise ValueError("Add approved chapter text to chapters/ first")
+    title = state["bible"]["title"]
+    rights = (root / "copyright.md").read_text("utf-8").strip()
+    if not rights:
+        raise ValueError("Empty copyright.md")
+    lang = state["language"]
+    imprint, contents = ("Publication details", "Contents") if lang == "en" else ("प्रकाशन विवरण", "विषय-सूची")
+    if fmt == "md":
+        toc = [f"{i}. [{n}](#ch-{i})" for i, (n, _) in enumerate(chapters, 1)]
+        body = [f'<a id="ch-{i}"></a>\n\n## {n}\n\n{t}' for i, (n, t) in enumerate(chapters, 1)]
+        book = "\n\n".join([f"# {title}", f"## {imprint}", rights, f"## {contents}",
+                             "\n".join(toc), *body])
+    else:
+        def paragraphs(text):
+            return "".join("<p>" + escape(p).replace("\n", "<br>") + "</p>"
+                           for p in re.split(r"\n\s*\n", text))
+        toc = "".join(f'<li><a href="#ch-{i}">{escape(n)}</a></li>'
+                      for i, (n, _) in enumerate(chapters, 1))
+        body = "".join(f'<section id="ch-{i}"><h2>{escape(n)}</h2>{paragraphs(t)}</section>'
+                       for i, (n, t) in enumerate(chapters, 1))
+        book = (f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><title>{escape(title)}</title>'
+                '<style>body{max-width:38em;margin:auto;padding:1em;font:1.15em/1.65 serif}'
+                '@media print{section{break-before:page}}</style>'
+                f'<main><h1>{escape(title)}</h1><section><h2>{imprint}</h2>{paragraphs(rights)}</section>'
+                f'<nav><h2>{contents}</h2><ol>{toc}</ol></nav>{body}</main></html>')
+    path = root / f"volume-{state['cursor']['volume']}.{fmt}"
+    memory.atomic(path, (book + "\n").encode())
+    print(path)
+
+
+def status(root, state):
+    volume = state["cursor"]["volume"]
+    beats = [b for b in state["beats"] if b["at"]["volume"] == volume]
+    count = sum(b["words"] for b in beats)
+    if not state["beats"] and not state["pending"]:
+        count = sum(any(c.isalnum() for c in word) for _, text in manuscript(root, state)
+                    for word in text.split())
+    completed = {c["section"] for c in state["checkpoints"] if c["volume"] == volume}
+    planned = [s for s in state["bible"]["outline"] if s["volume"] == volume]
+    print(f"Volume {volume} | Words: {count} | Completed sections: {len(completed)}/{len(planned)} planned")
+    print("Next:", state["cursor"]["section"], "beat", state["cursor"]["beat"])
+    print("Active seeds:", ", ".join(s["id"] for s in state["seeds"]
+                                     if s["status"] in ("planted", "echoed")) or "0")
+    for directory, extensions in (("storyboard", {".md", ".json", ".png", ".jpg", ".webp"}),
+                                  ("illustrations", {".png", ".webp", ".jpeg", ".jpg", ".tif", ".tiff"})):
+        print(directory, sum(p.is_file() and p.suffix.lower() in extensions
+                             for p in (root / directory).rglob("*")))
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="co-writer")
+    subs = parser.add_subparsers(dest="command", required=True)
+    initialize = subs.add_parser("init")
+    initialize.add_argument("project", type=Path)
+    initialize.add_argument("--lang", choices=("hi", "en"), default="hi")
+    subs.add_parser("status")
+    subs.add_parser("build-skill")
+    subs.add_parser("export").add_argument("--format", choices=["md", "html"], required=True)
+    args = parser.parse_args()
+    try:
+        if args.command == "init":
+            init(args.project, args.lang)
+        elif args.command == "build-skill":
+            path = Path.cwd() / "co-writer-skill.zip"
+            skill_zip(path)
+            print(path)
+        else:
+            root = next((p for p in (Path.cwd(), *Path.cwd().parents)
+                         if (p / ".co-writer/memory.json").is_file()), None)
+            if root is None:
+                raise ValueError("Open a story project created by co-writer init")
+            state = memory.load(root)
+            if args.command == "status":
+                status(root, state)
+            else:
+                export(root, state, args.format)
+    except (OSError, ValueError) as error:
+        parser.exit(1, f"co-writer: {error}\n")
+
+
+if __name__ == "__main__":
+    main()
