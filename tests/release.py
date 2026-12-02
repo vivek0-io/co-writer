@@ -50,7 +50,7 @@ def test_assets(root):
              "03-story-plan.md", "04-story-write.md", "05-story-deslop.md",
              "06-story-storyboard.md", "07-story-art.md", "08-story-compile.md"]
     with ZipFile(root / "co-writer-skills-v3.zip") as full:
-        for filename in ["claude-project-lite-v3.zip", "chatgpt-gpt-bundle-v3.zip"]:
+        for filename in ["claude-project-lite.zip", "chatgpt-gpt-bundle.zip"]:
             with ZipFile(root / filename) as web:
                 assert sorted(web.namelist()) == names
                 assert (root / filename).stat().st_size < 50000

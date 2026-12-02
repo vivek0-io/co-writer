@@ -94,3 +94,5 @@ portable checkpoint in plain text.
 Consult references/volume-architecture.md only for a
 specific unresolved question in a checkout. The web card
 works independently.
+
+At project start, read the saved language. When it is auto, use the author's explicit preference first. Otherwise infer English or Hindi from their own request (including conversational Romanized Hindi). Ignore quoted excerpts, titles and code. If mixed or unclear, ask once: “Which language would you like to write this story in—English or Hindi?” Persist en or hi through the planning route before drafting. In web chat carry it in the checkpoint. Reuse that lock for writing, revision and compilation.

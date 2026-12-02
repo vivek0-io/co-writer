@@ -22,7 +22,7 @@ def run():
     with TemporaryDirectory() as directory:
         tmp = Path(directory)
         project = tmp / "\u0918\u0902\u091f\u0940"
-        cli(tmp, "init", project.name)
+        cli(tmp, "init", project.name, "--lang", "hi")
         cli(tmp, "init", project.name, success=False)
         assert "Words: 0" in cli(project, "status")
         cli(project, "export", "--format", "md", success=False)

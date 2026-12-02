@@ -48,7 +48,7 @@ def check(root, lang):
         (project/".co-writer/memory.json").write_text(json.dumps(before),"utf-8")
         assert memory.load(project)["language"]=="hi"
 
-with TemporaryDirectory() as tmp:
-    for lang in ["hi","en"]:
-        check(Path(tmp),lang)
-print("PASS: hi/en, legacy state, route ownership, stale updates, read-only exports")
+if __name__ == "__main__":
+    with TemporaryDirectory() as tmp:
+        for lang in ["hi", "en"]:
+            check(Path(tmp), lang)

@@ -11,7 +11,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 from . import memory
 
 
-def init(root, language="hi"):
+def init(root, language="auto"):
     root = root.absolute()
     if root.exists():
         raise ValueError(f"Already exists: {root}")
@@ -24,7 +24,7 @@ def init(root, language="hi"):
         (draft / "copyright.md").write_text(
             "© [\u0938\u093e\u0932 / Year] [\u0905\u0927\u093f\u0915\u093e\u0930\u0927\u093e\u0930\u0915 / Rights holder]\n\n"
             "\u092f\u0939 \u090f\u0915 \u0915\u093e\u0932\u094d\u092a\u0928\u093f\u0915 \u0915\u0939\u093e\u0928\u0940 \u0939\u0948\u0964\n\nThis is a work of fiction.\n", "utf-8")
-        if language == "en":
+        if language != "hi":
             (draft / "story-bible.md").write_text(
                 f"# {root.name}\n\n## Logline\n\n## Characters and voices\n\n## World and clues\n\n## Chapter outline\n", "utf-8")
             (draft / "copyright.md").write_text(
@@ -53,8 +53,8 @@ def build_skills(directory):
         flat[f"{number:02}-{label}.md"] = cards[f"skills/{skill}/SKILL.md"]
     if sum(map(len, flat.values())) >= 50000:
         raise ValueError("Web knowledge exceeds 50 KB before compression")
-    for name, entries in [("claude-project-lite-v3.zip", flat),
-                          ("chatgpt-gpt-bundle-v3.zip", flat),
+    for name, entries in [("claude-project-lite.zip", flat),
+                          ("chatgpt-gpt-bundle.zip", flat),
                           ("co-writer-skills-v3.zip", cards | refs)]:
         buffer = io.BytesIO()
         with ZipFile(buffer, "w", ZIP_DEFLATED) as archive:
@@ -120,6 +120,8 @@ def export(root, state, fmt):
     if not rights:
         raise ValueError("Empty copyright.md")
     lang = state["language"]
+    if lang == "auto":
+        raise ValueError("Resolve the project language with the co-writer agent before export.")
     imprint, contents = ("Publication details", "Contents") if lang == "en" else ("\u092a\u094d\u0930\u0915\u093e\u0936\u0928 \u0935\u093f\u0935\u0930\u0923", "\u0935\u093f\u0937\u092f-\u0938\u0942\u091a\u0940")
     if fmt == "md":
         toc = [f"{i}. [{n}](#ch-{i})" for i, (n, _) in enumerate(chapters, 1)]
@@ -168,7 +170,7 @@ def main():
     subs = parser.add_subparsers(dest="command", required=True)
     initialize = subs.add_parser("init")
     initialize.add_argument("project", type=Path)
-    initialize.add_argument("--lang", choices=("hi", "en"), default="hi")
+    initialize.add_argument("--lang", choices=("hi", "en"), default="auto", help=argparse.SUPPRESS)
     subs.add_parser("status")
     subs.add_parser("build-skill")
     subs.add_parser("export").add_argument("--format", choices=["md", "html"], required=True)

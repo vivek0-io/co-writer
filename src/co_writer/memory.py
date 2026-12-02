@@ -12,9 +12,9 @@ SCHEMA = json.loads(files("co_writer").joinpath("schema.json").read_text("utf-8"
 validator = Draft202012Validator(SCHEMA)
 
 
-def initial(name, language="hi"):
+def initial(name, language="auto"):
     return dict(language=language, visuals=[], author_truth=[], reader_known=[], schema_version=2, project_id=name, revision=0, stage=1,
-                bible=dict(version=1, approved_version=None, title=name, logline="To be decided" if language == "en" else "\u0924\u092f \u0915\u0930\u0928\u093e \u0939\u0948",
+                bible=dict(version=1, approved_version=None, title=name, logline="To be decided" if language != "hi" else "\u0924\u092f \u0915\u0930\u0928\u093e \u0939\u0948",
                           facts=[], characters=[], systems=[], outline=[], art_style=[]),
                 voice_locks=[], seeds=[], cursor=dict(volume=1, section="prologue", beat=1),
                 beats=[], pending=None, checkpoints=[], art_status="pending")
@@ -34,6 +34,8 @@ def validate(state):
     error = next(validator.iter_errors(state), None)
     if error:
         raise ValueError(f"{error.json_path}: {error.message}")
+    if state["language"] == "auto" and any(state[k] for k in ("pending", "beats", "voice_locks")):
+        raise ValueError("Resolve manuscript language before drafting or assigning voices")
     truths = {t["id"] for t in state["author_truth"]}
     unique((t["id"] for t in state["author_truth"]), "private truth ID")
     versions = {b["id"]: b["version"] for b in state["beats"]}
@@ -137,7 +139,10 @@ def update(root, expected_revision, mutate, *, route=None):
         before = {key: json.dumps(value, sort_keys=True) for key, value in state.items()}
         if route == "/compile":
             raise ValueError("Compilation is read-only")
+        language = state["language"]
         mutate(state)
+        if language != "auto" and state["language"] != language:
+            raise ValueError("Manuscript language is locked")
         if route is not None:
             changed = {key for key in before.keys() | state.keys()
                        if before.get(key) != json.dumps(state.get(key), sort_keys=True)}

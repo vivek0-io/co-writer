@@ -1,16 +1,16 @@
 # Co-Writer
 ![Release](https://img.shields.io/badge/release-3.0.0-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-green) ![License](https://img.shields.io/badge/license-MIT-purple)
-TAVA Labs (@vivek0-io) builds this bilingual fiction studio for authors working in English or Devanagari Hinglish. Start with a premise, finish a scene, then carry its accepted facts into a storyboard, cover brief and book export.
+An open-source AI co-writer skill and CLI for crafting humanized light novels and fiction. Created by @vivek0-io.
 ## 60-second quickstart
 From the downloaded repository run:
 ```sh
 python -m pip install .
-co-writer init bell --lang en
+co-writer init bell
 cd bell
 co-writer status
 co-writer build-skill
 ```
-Choose --lang hi for Hindi. In your writing host try: “/story-plan: a school clerk hears tomorrow's attendance bell. Give me three opening choices.” Pick one, then ask /story-write for the first scene.
+The agent detects your writing language or asks once, then remembers it. In your writing host try: “/story-plan: a school clerk hears tomorrow's attendance bell. Give me three opening choices.” Pick one, then ask /story-write for the first scene.
 After v3 is published to GitHub, use either installer for its corresponding component:
 ```sh
 npx skills add vivek0-io/co-writer
