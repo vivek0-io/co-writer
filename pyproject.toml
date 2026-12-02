@@ -25,3 +25,7 @@ package-dir = {co_writer = "src/co_writer", cw_skills = "skills", cw_references 
 cw_skills = ["*/SKILL.md"]
 cw_references = ["*.md"]
 co_writer = ["schema.json", "CLAUDE.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
