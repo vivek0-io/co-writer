@@ -1,9 +1,8 @@
-# Contributing to Co-Writer
-
-Open an issue with a minimal fictional example, expected behavior and language. Keep private manuscripts, keys and unpublished images out of reports.
-
-Use Python 3.10 or newer. Install the checkout with python -m pip install . and run python tests/selftest.py and python tests/bilingual.py using that same interpreter. Reinstall after edits before testing packaged skill resources.
-
-Update both schema.json and the schema block in memory-and-workflow.md when changing state. Add a legacy-load case, a successful write, and a rejected invalid or stale update. Keep route ownership narrow. For prose changes supply an original before/after beat and identify the fact or voice lock the edit must preserve. For visual changes test a custom style outside the preset list.
-
-Submit focused pull requests and describe how you tested them. Contribute text and assets you have permission to license under MIT.
+# Contributing
+Open a focused issue with host, language, project revision, minimal fictional input, expected result and actual result. Keep private manuscripts and credentials out of fixtures.
+1. Create a branch and a clean Python 3.10+ environment.
+2. Run python -m pip install . from the checkout.
+3. Run python tests/selftest.py, python tests/bilingual.py and python tests/release.py. Reinstall after changing packaged resources.
+4. For story edits add an original example and name the protected clue or relationship. For art edits compare shot meaning and material treatment separately.
+5. Submit a pull request with scope, test results and any compatibility change. Keep each card within 95–130 lines and each optional guide below 150.
+The state schema lives in src/co_writer/schema.json. Exercise migration and stale writes when its contract changes. Contribute material you can distribute under the project MIT license.

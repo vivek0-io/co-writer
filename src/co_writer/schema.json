@@ -1,0 +1,644 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "stage": {
+      "enum": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "bible": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "approved_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "logline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "origin": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "text",
+              "origin"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "want": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mask": {
+                "type": "string",
+                "minLength": 1
+              },
+              "appearance": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "speech": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "want",
+              "mask",
+              "appearance",
+              "speech"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "systems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "origin": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "text",
+              "origin"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "outline": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "volume": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "section": {
+                "type": "string",
+                "minLength": 1
+              },
+              "goal": {
+                "type": "string",
+                "minLength": 1
+              },
+              "words": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "volume",
+              "section",
+              "goal",
+              "words"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "art_style": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "version",
+        "approved_version",
+        "title",
+        "logline",
+        "facts",
+        "characters",
+        "systems",
+        "outline",
+        "art_style"
+      ],
+      "additionalProperties": false
+    },
+    "voice_locks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "speaker": {
+            "type": "string",
+            "minLength": 1
+          },
+          "listener": {
+            "type": "string",
+            "minLength": 1
+          },
+          "context": {
+            "type": "string",
+            "minLength": 1
+          },
+          "address": {
+            "enum": [
+              "\u0906\u092a",
+              "\u0924\u0941\u092e",
+              "\u0924\u0942",
+              "formal",
+              "familiar",
+              "intimate"
+            ]
+          },
+          "example": {
+            "type": "string",
+            "minLength": 1
+          },
+          "since": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "speaker",
+          "listener",
+          "context",
+          "address",
+          "example",
+          "since"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "seeds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "planted",
+              "echoed",
+              "paid",
+              "retired"
+            ]
+          },
+          "plant": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "volume": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "section": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "beat": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "volume",
+                  "section",
+                  "beat"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "payoff_target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "payoff": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "volume": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "section": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "beat": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "volume",
+                  "section",
+                  "beat"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "witnesses": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "id",
+          "detail",
+          "status",
+          "plant",
+          "payoff_target",
+          "payoff",
+          "witnesses"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cursor": {
+      "type": "object",
+      "properties": {
+        "volume": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "beat": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "volume",
+        "section",
+        "beat"
+      ],
+      "additionalProperties": false
+    },
+    "beats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "at": {
+            "type": "object",
+            "properties": {
+              "volume": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "section": {
+                "type": "string",
+                "minLength": 1
+              },
+              "beat": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "volume",
+              "section",
+              "beat"
+            ],
+            "additionalProperties": false
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "text_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "words": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "estimated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "at",
+          "version",
+          "text_ref",
+          "words",
+          "estimated"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "pending": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "at": {
+              "type": "object",
+              "properties": {
+                "volume": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "beat": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "volume",
+                "section",
+                "beat"
+              ],
+              "additionalProperties": false
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "text_ref": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "at",
+            "version",
+            "text_ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "checkpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "volume": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "block": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "volume",
+          "section",
+          "revision",
+          "block"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "art_status": {
+      "enum": [
+        "pending",
+        "approved",
+        "text_only"
+      ]
+    },
+    "language": {
+      "enum": [
+        "hi",
+        "en"
+      ]
+    },
+    "visuals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "beat_id",
+          "beat_version",
+          "hook",
+          "board",
+          "style",
+          "output"
+        ],
+        "properties": {
+          "beat_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hook": {
+            "type": "string",
+            "minLength": 1
+          },
+          "board": {
+            "type": "string",
+            "minLength": 1
+          },
+          "style": {
+            "type": "string",
+            "minLength": 1
+          },
+          "output": {
+            "type": "string",
+            "minLength": 1
+          },
+          "beat_version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "author_truth": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "reader_known": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "truth_id",
+          "visible",
+          "beat_id",
+          "beat_version"
+        ],
+        "properties": {
+          "truth_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "visible": {
+            "type": "string",
+            "minLength": 1
+          },
+          "beat_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "beat_version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "revision",
+    "stage",
+    "bible",
+    "voice_locks",
+    "seeds",
+    "cursor",
+    "beats",
+    "pending",
+    "checkpoints",
+    "art_status",
+    "language",
+    "visuals",
+    "author_truth",
+    "reader_known"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -13,8 +13,8 @@ validator = Draft202012Validator(SCHEMA)
 
 
 def initial(name, language="hi"):
-    return dict(language=language, visuals=[], schema_version=1, project_id=name, revision=0, stage=1,
-                bible=dict(version=1, approved_version=None, title=name, logline="To be decided" if language == "en" else "तय करना है",
+    return dict(language=language, visuals=[], author_truth=[], reader_known=[], schema_version=2, project_id=name, revision=0, stage=1,
+                bible=dict(version=1, approved_version=None, title=name, logline="To be decided" if language == "en" else "\u0924\u092f \u0915\u0930\u0928\u093e \u0939\u0948",
                           facts=[], characters=[], systems=[], outline=[], art_style=[]),
                 voice_locks=[], seeds=[], cursor=dict(volume=1, section="prologue", beat=1),
                 beats=[], pending=None, checkpoints=[], art_status="pending")
@@ -34,6 +34,14 @@ def validate(state):
     error = next(validator.iter_errors(state), None)
     if error:
         raise ValueError(f"{error.json_path}: {error.message}")
+    truths = {t["id"] for t in state["author_truth"]}
+    unique((t["id"] for t in state["author_truth"]), "private truth ID")
+    versions = {b["id"]: b["version"] for b in state["beats"]}
+    for disclosure in state["reader_known"]:
+        if disclosure["truth_id"] not in truths:
+            raise ValueError("Unknown private truth ID")
+        if versions.get(disclosure["beat_id"]) != disclosure["beat_version"]:
+            raise ValueError("Disclosure needs current accepted text")
     bible = state["bible"]
     for group in (bible["characters"], bible["facts"], bible["systems"], state["seeds"], state["beats"]):
         unique((row["id"] for row in group), "ID")
@@ -43,7 +51,7 @@ def validate(state):
     unique(((r["volume"], r["section"]) for r in state["checkpoints"]), "checkpoint")
     unique(((r["speaker"], r["listener"], r["context"]) for r in state["voice_locks"]), "voice lock")
     for lock in state["voice_locks"]:
-        hindi = lock["address"] in ("आप", "तुम", "तू")
+        hindi = lock["address"] in ("\u0906\u092a", "\u0924\u0941\u092e", "\u0924\u0942")
         if hindi != (state["language"] == "hi"):
             raise ValueError("Voice lock conflicts with manuscript language")
         if lock["speaker"] == lock["listener"] or {lock["speaker"], lock["listener"]} - ids:
@@ -65,8 +73,10 @@ def validate(state):
 
 def load(root):
     state = json.loads((Path(root) / ".co-writer/memory.json").read_text("utf-8"))
-    state.setdefault("language", "hi")
-    state.setdefault("visuals", [])
+    if state.get("schema_version") == 1:
+        state.setdefault("language", "hi")
+        state.setdefault("visuals", [])
+        state.update(schema_version=2, author_truth=[], reader_known=[])
     validate(state)
     return state
 
@@ -106,8 +116,8 @@ def writer_lock(directory):
 
 
 ROUTES = {
-    "/plan": {"bible", "language", "stage", "voice_locks", "seeds", "art_status"},
-    "/write": {"beats", "cursor", "pending", "checkpoints", "seeds", "voice_locks", "stage"},
+    "/plan": {"author_truth", "bible", "language", "stage", "voice_locks", "seeds", "art_status"},
+    "/write": {"reader_known", "beats", "cursor", "pending", "checkpoints", "seeds", "voice_locks", "stage"},
     "/visualize": {"visuals", "art_status", "stage"},
     "/compile": set(),
 }
@@ -115,6 +125,9 @@ ROUTES = {
 
 def update(root, expected_revision, mutate, *, route=None):
     """Apply one callback under an exclusive lock. The callback edits state in place."""
+    route = {"/story-plan": "/plan", "/story-write": "/write",
+             "/story-storyboard": "/visualize", "/story-art": "/visualize",
+             "/story-compile": "/compile"}.get(route, route)
     directory = Path(root) / ".co-writer"
     with writer_lock(directory):
         state = load(root)
@@ -140,3 +153,24 @@ def update(root, expected_revision, mutate, *, route=None):
         state["revision"] = expected_revision + 1
         store(directory / "memory.json", state)
         return state
+
+def reader_view(state, through=None):
+    """Return only disclosed text up to an accepted beat; never include private fields."""
+    validate(state)
+    if through is None:
+        return []
+    by_id = {beat["id"]: beat for beat in state["beats"]}
+    if through not in by_id:
+        raise ValueError("Unknown reader cutoff")
+    sections = {(item["volume"], item["section"]): index
+                for index, item in enumerate(state["bible"]["outline"])}
+
+    def order(beat_id):
+        volume, section, number = position(by_id[beat_id]["at"])
+        if (volume, section) not in sections:
+            raise ValueError("Missing outline position for reader cutoff")
+        return volume, sections[(volume, section)], number
+
+    cutoff = order(through)
+    events = sorted(state["reader_known"], key=lambda event: order(event["beat_id"]))
+    return [event["visible"] for event in events if order(event["beat_id"]) <= cutoff]

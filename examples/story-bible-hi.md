@@ -1,5 +1,5 @@
-# लौटती घंटी
-
-भाषा hi। एक बंद फेरी घाट पर हर शाम घंटी बजती है। इरा आख़िरी टिकट लौटाने आई है। बाबू को डर है कि उसके साइन से घाट हमेशा के लिए बंद हो जाएगा।
-
-इरा बाबू को काउंटर पर आप कहती है। बाबू उसे तुम कहता है। सुराग एस१: आख़िरी टिकट के दोनों छेद अलग आकार के हैं। पहले बीट में खिड़की खुलती है; दूसरे में पता चलता है कि दूसरा पंच अब भी किसी के पास है। आर्ट की पसंद: स्याही और सूखे नारंगी रंग की एक परत।
+# The Second Bell
+Project language: hi. Write original Devanagari Hinglish. Keep this short English brief as planning metadata.
+A school clerk hears a late student's bell ring before the student arrives. She wants to keep his final attendance mark open.
+In public he addresses her with aap. She uses tum until a family nickname slips out in front of the principal.
+Reader knows the brass bell has a cracked lip. Only the author knows who replaced the clapper. Stage the discovery through a repair bill.

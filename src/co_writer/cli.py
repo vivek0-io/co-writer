@@ -20,10 +20,10 @@ def init(root, language="hi"):
         for name in ("chapters", "storyboard", "illustrations", ".co-writer"):
             (draft / name).mkdir(parents=True)
         (draft / "story-bible.md").write_text(
-            f"# {root.name}\n\n## लॉगलाइन\n\n## किरदार और आवाज़\n\n## दुनिया और सुराग\n\n## चैप्टर प्लान\n", "utf-8")
+            f"# {root.name}\n\n## \u0932\u0949\u0917\u0932\u093e\u0907\u0928\n\n## \u0915\u093f\u0930\u0926\u093e\u0930 \u0914\u0930 \u0906\u0935\u093e\u091c\u093c\n\n## \u0926\u0941\u0928\u093f\u092f\u093e \u0914\u0930 \u0938\u0941\u0930\u093e\u0917\n\n## \u091a\u0948\u092a\u094d\u091f\u0930 \u092a\u094d\u0932\u093e\u0928\n", "utf-8")
         (draft / "copyright.md").write_text(
-            "© [साल / Year] [अधिकारधारक / Rights holder]\n\n"
-            "यह एक काल्पनिक कहानी है।\n\nThis is a work of fiction.\n", "utf-8")
+            "© [\u0938\u093e\u0932 / Year] [\u0905\u0927\u093f\u0915\u093e\u0930\u0927\u093e\u0930\u0915 / Rights holder]\n\n"
+            "\u092f\u0939 \u090f\u0915 \u0915\u093e\u0932\u094d\u092a\u0928\u093f\u0915 \u0915\u0939\u093e\u0928\u0940 \u0939\u0948\u0964\n\nThis is a work of fiction.\n", "utf-8")
         if language == "en":
             (draft / "story-bible.md").write_text(
                 f"# {root.name}\n\n## Logline\n\n## Characters and voices\n\n## World and clues\n\n## Chapter outline\n", "utf-8")
@@ -33,22 +33,43 @@ def init(root, language="hi"):
         draft.rename(root)
 
 
-def skill_zip(path):
-    assets = files("co_writer_skill")
-    docs = [("SKILL.md", assets.joinpath("SKILL.md"))]
-    docs.extend(("references/" + p.name, p) for p in assets.joinpath("references").iterdir()
-                if p.name.endswith(".md"))
-    buffer = io.BytesIO()
-    with ZipFile(buffer, "w", ZIP_DEFLATED) as archive:
-        for name, source in sorted(docs):
-            archive.writestr("co-writer/" + name, source.read_bytes())
-    memory.atomic(path, buffer.getvalue())
+def build_skills(directory):
+    cards = {"CLAUDE.md": files("co_writer").joinpath("CLAUDE.md").read_bytes()}
+    for folder in files("cw_skills").iterdir():
+        card = folder.joinpath("SKILL.md")
+        if card.is_file():
+            cards[f"skills/{folder.name}/SKILL.md"] = card.read_bytes()
+    if len(cards) != 9:
+        raise ValueError("Expected eight installed skill cards")
+    refs = {"references/" + p.name: p.read_bytes() for p in files("cw_references").iterdir()
+            if p.name.endswith(".md")}
+    if not refs:
+        raise ValueError("Missing installed reference resources")
+    order = ("co-writer", "story-research", "story-plan", "story-write",
+             "story-deslop", "story-storyboard", "story-art", "story-compile")
+    flat = {"00-CLAUDE-INSTRUCTIONS.md": cards["CLAUDE.md"]}
+    for number, skill in enumerate(order, 1):
+        label = "co-writer-router" if number == 1 else skill
+        flat[f"{number:02}-{label}.md"] = cards[f"skills/{skill}/SKILL.md"]
+    if sum(map(len, flat.values())) >= 50000:
+        raise ValueError("Web knowledge exceeds 50 KB before compression")
+    for name, entries in [("claude-project-lite-v3.zip", flat),
+                          ("chatgpt-gpt-bundle-v3.zip", flat),
+                          ("co-writer-skills-v3.zip", cards | refs)]:
+        buffer = io.BytesIO()
+        with ZipFile(buffer, "w", ZIP_DEFLATED) as archive:
+            for path, data in sorted(entries.items()):
+                archive.writestr(path, data)
+        if entries is flat and buffer.tell() >= 50000:
+            raise ValueError("Web bundle exceeds 50 KB")
+        memory.atomic(directory / name, buffer.getvalue())
+        print(directory / name)
 
 
 def section_key(name):
-    if name.lower() in ("prologue", "प्रोलॉग"):
+    if name.lower() in ("prologue", "\u092a\u094d\u0930\u094b\u0932\u0949\u0917"):
         return (0, ())
-    if name.lower() in ("epilogue", "एपिलॉग"):
+    if name.lower() in ("epilogue", "\u090f\u092a\u093f\u0932\u0949\u0917"):
         return (2, ())
     return (1, tuple((0, int(s)) if s.isdigit() else (1, s.casefold())
                      for s in re.split(r"(\d+)", name)))
@@ -99,7 +120,7 @@ def export(root, state, fmt):
     if not rights:
         raise ValueError("Empty copyright.md")
     lang = state["language"]
-    imprint, contents = ("Publication details", "Contents") if lang == "en" else ("प्रकाशन विवरण", "विषय-सूची")
+    imprint, contents = ("Publication details", "Contents") if lang == "en" else ("\u092a\u094d\u0930\u0915\u093e\u0936\u0928 \u0935\u093f\u0935\u0930\u0923", "\u0935\u093f\u0937\u092f-\u0938\u0942\u091a\u0940")
     if fmt == "md":
         toc = [f"{i}. [{n}](#ch-{i})" for i, (n, _) in enumerate(chapters, 1)]
         body = [f'<a id="ch-{i}"></a>\n\n## {n}\n\n{t}' for i, (n, t) in enumerate(chapters, 1)]
@@ -156,9 +177,7 @@ def main():
         if args.command == "init":
             init(args.project, args.lang)
         elif args.command == "build-skill":
-            path = Path.cwd() / "co-writer-skill.zip"
-            skill_zip(path)
-            print(path)
+            build_skills(Path.cwd())
         else:
             root = next((p for p in (Path.cwd(), *Path.cwd().parents)
                          if (p / ".co-writer/memory.json").is_file()), None)

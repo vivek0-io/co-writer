@@ -16,11 +16,11 @@ def check(root, lang):
         for i in ["a", "b"]:
             s["bible"]["characters"].append(dict(id=i, name=i, want="x", mask="x", appearance=[], speech="quiet"))
         s["voice_locks"].append(dict(speaker="a", listener="b", context="work",
-            address="आप" if lang == "hi" else "formal", example="आप आएँगे?" if lang == "hi" else "Mr Bell?", since="start"))
+            address="\u0906\u092a" if lang == "hi" else "formal", example="\u0906\u092a \u0906\u090f\u0901\u0917\u0947?" if lang == "hi" else "Mr Bell?", since="start"))
         s["stage"] = 2
     memory.update(project, 0, plan, route="/plan")
     file = project / "chapters/one.md"
-    file.write_text("एक टिकट।" if lang == "hi" else "One ticket.", "utf-8")
+    file.write_text("\u090f\u0915 \u091f\u093f\u0915\u091f\u0964" if lang == "hi" else "One ticket.", "utf-8")
     def write(s):
         s["beats"].append(dict(id="b", at=s["cursor"].copy(), version=1, words=2, estimated=False, text_ref="chapters/one.md"))
         s["stage"] = 3
@@ -39,11 +39,12 @@ def check(root, lang):
     for fmt in ["html","md"]:
         cli(project,"export","--format",fmt)
         book=(project/f"volume-1.{fmt}").read_text("utf-8")
-        assert ("Contents" if lang=="en" else "विषय-सूची") in book and file.read_text("utf-8") in book
+        assert ("Contents" if lang=="en" else "\u0935\u093f\u0937\u092f-\u0938\u0942\u091a\u0940") in book and file.read_text("utf-8") in book
         if fmt=="html": assert f'lang="{lang}"' in book
     assert before==memory.load(project)
     if lang=="hi":
-        del before["language"],before["visuals"]
+        before["schema_version"] = 1
+        del before["language"], before["visuals"], before["author_truth"], before["reader_known"]
         (project/".co-writer/memory.json").write_text(json.dumps(before),"utf-8")
         assert memory.load(project)["language"]=="hi"
 
