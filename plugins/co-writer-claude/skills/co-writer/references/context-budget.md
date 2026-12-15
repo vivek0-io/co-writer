@@ -1,0 +1,9 @@
+# Context and project state on limited hosts
+
+No mandatory API key, MCP server, paid media tool, extra subagent or external process is needed for writing. The model host sets quotas, retention and available tools. A plugin cannot extend those limits. Never promise unlimited use or fabricate browsing, files or renders.
+
+1. Start with the author-approved pitch and current output request, the last accepted closing beat or small adjacent excerpt, an active character/voice record, relevant clues and the reader cutoff. Do not ingest a whole volume, research folder or every specialist to write one scene.
+2. Load only one matching playbook and usually one specialist. For full-book work, divide into complete scenes or chapters based on realistic context, not a fixed token budget. If a second problem blocks the output, load its specific lens after trimming irrelevant context. Keep hard decisions in a separate portable checkpoint rather than repeating whole chapters.
+3. Canon states are proposed, approved and superseded. Research and edits propose; planning owns the author's approved canon; drafting produces versioned units; art records the exact source beat/version; compilation reads an approved snapshot. If versions conflict, show the disagreement and recover the last accepted decision instead of overwriting.
+4. Track private truth, viewpoint belief, and reader-known evidence independently. Use a cutoff tied to a chapter/scene/revision to avoid leaking spoilers to prose, blurbs, art or notes presented to readers. A clue in the outline does not count as disclosed before it appears in accepted text.
+5. If the host cannot write project files, give the current scene and a short copyable checkpoint. If an upload is capped, work from the next relevant excerpt, not a promised full-book ingest. Never compress away an important clue, author decision, or scene ending to meet a host limit.

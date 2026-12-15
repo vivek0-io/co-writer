@@ -1,54 +1,55 @@
+<p align="center"><img src="artwork/co-writer.svg" width="1200" alt="Co-Writer: From one idea to a manuscript, in the writer’s language." /></p>
+
 # Co-Writer
-![Release](https://img.shields.io/badge/release-3.0.0-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-green) ![License](https://img.shields.io/badge/license-MIT-purple)
-An open-source AI co-writer skill and CLI for crafting humanized light novels and fiction. Created by @vivek0-io.
-## 60-second quickstart
-From the downloaded repository run:
-```sh
-python -m pip install .
-co-writer init bell
-cd bell
-co-writer status
-co-writer build-skill
-```
-The agent detects your writing language or asks once, then remembers it. In your writing host try: “/story-plan: a school clerk hears tomorrow's attendance bell. Give me three opening choices.” Pick one, then ask /story-write for the first scene.
-After v3 is published to GitHub, use either installer for its corresponding component:
-```sh
-npx skills add vivek0-io/co-writer
-pip install git+https://github.com/vivek0-io/co-writer.git
-```
-Claude Projects or Custom GPTs: extract the matching v3 web ZIP. Paste file 00 into Instructions and upload 01–08 as knowledge. Select a card by name. No file renaming or external guides are required.
-## Workflow
+
+Co-Writer helps you write original fiction, whether you have a one-line idea or a manuscript that needs work. It can research details that affect the plot, outline a volume, draft a chapter, edit without flattening your voice, design a cover or storyboard, and assemble a reader copy. **You remain the author:** proposed changes never silently replace accepted canon.
+
+## Pick your host
+
+| Edition | Install from a published GitHub checkout | Manual installation from a release |
+|---|---|---|
+| **Codex plugin** | Run `codex plugin marketplace add vivek0-io/co-writer` and `codex plugin add co-writer@vivek-writing`. | Extract [Co-Writer-Codex.zip](downloads/Co-Writer-Codex.zip), open the extracted marketplace root and run `codex plugin marketplace add .`, then `codex plugin add co-writer@vivek-writing`. Invoke `$co-writer:co-writer`. |
+| **Claude Code plugin** | In Claude Code, run `/plugin marketplace add vivek0-io/co-writer`, then `/plugin install co-writer@vivek-writing`. | Extract [Co-Writer-Claude.zip](downloads/Co-Writer-Claude.zip), then run `claude --plugin-dir /absolute/path/to/plugins/co-writer-claude` or register the extracted marketplace root. Invoke `/co-writer:co-writer`. |
+| **Portable Agent Skill** | Where GitHub import is exposed, point it to the published root repository containing `SKILL.md` (e.g. Manus). | Upload [Co-Writer-Agent-Skill.zip](downloads/Co-Writer-Agent-Skill.zip) where the host accepts Agent Skill ZIPs. This has a single skill entry and needs no plugin marketplace. |
+
+The ZIPs above can be downloaded directly from this repository. They do not depend on a GitHub Releases tag. See [production and release checks](docs/release.md). There is no Co-Writer CLI, paid connector, or API key to configure for this package. A native client may still need an eligible account and enforce its normal usage limits. [Codex plan access](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) includes local Free access with limits. [Claude Code plan access](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan) is separate from Claude Free chat. [Manus import instructions](https://help.manus.im/en/articles/14753565-how-to-share-and-use-skills-in-manus) describe ZIP and GitHub import; they do not imply an account's quota or features.
+
+## How the work flows
+
 ```mermaid
 flowchart TD
-  R[Research] --> P[Plan]
-  P --> W[Write]
-  W --> D[Deslop]
-  D -->|Revise| W
-  D -->|Accepted beat| B[Storyboard]
-  B --> A[Art]
-  A -->|Reframe| B
-  A --> C[Compile]
-  D -->|Text only| C
+    I["Your idea, outline or manuscript"] --> R["Research only what changes the story"]
+    R --> P["Plan: story bible, stakes, character and payoff"]
+    P --> W["Write the next requested unit"]
+    W --> E["Edit: voice, continuity, pacing"]
+    E -->|revise| W
+    E -->|approved prose| C["Compile and proof"]
+    E -->|approved visual beat| B["Storyboard"]
+    B --> A["Art direction or authorized assets"]
+    A -->|reframe| B
+    A --> C
+    S["Eleven book specialists: one at a time"] -.-> P
+    S -.-> W
+    S -.-> E
+    S -.-> B
 ```
-| Skill | Input | Output and next step |
-|---|---|---|
-| co-writer | Request or checkpoint | Select a specialist and pass a scoped brief |
-| story-research | Open question | Sourced observations and original pitches |
-| story-plan | Chosen premise | Editable bible, cost hierarchy and payoff schedule |
-| story-write | Approved brief | One scene and silent bilingual edit |
-| story-deslop | Draft passage | Voice-safe revision for acceptance |
-| story-storyboard | Accepted scene or provisional excerpt | Selected moment and shot list |
-| story-art | Selected frame | Target-specific prompt or requested illustration |
-| story-compile | Accepted beats | Proofread and export Markdown or HTML |
-## One beat in two voices
-| English | Spoken Hindi (transliterated for this public page) |
-|---|---|
-| “You carry chalk to the well every morning?” For the first time, Mum looked at me. | “Aap roz chalk lekar paani bharne aati hain?” Amma ne pehli baar meri taraf dekha. |
-The personal Hindi pack includes the Devanagari showcase and original diction and dialogue files. The public skills generate Devanagari directly.
-## Work locally
-Put chapter Markdown in chapters/. For tracked projects, export uses accepted beat references. Fill in copyright.md and run co-writer export --format html or co-writer export --format md. Manuscripts stay local unless you give them to a host.
-Start with the [English brief](examples/story-bible-en.md), [Hindi brief](examples/story-bible-hi.md) or [well cover board and prompt](examples/well-cover.md). Review [memory ownership](references/memory-and-workflow.md), [contribution steps](CONTRIBUTING.md) and [community conduct](CODE_OF_CONDUCT.md).
-## Roadmap
-Shipped: bilingual state and export, disclosure cutoffs, separate visual specialists, flat web bundles. Next candidates: native-host installation smoke tests and a larger editor-scored bilingual fixture set. Track release changes in the [changelog](CHANGELOG.md).
-## Design influences
-[Superpowers](https://github.com/obra/superpowers), [Oh Story](https://github.com/zenstory-ai/oh-story-claudecode) and [Story Skills](https://github.com/danjdewhurst/story-skills) provide reference points for focused skills, stage handoffs and continuity. This repository ships its own instructions and examples.
+
+Start wherever you are. For an opening chapter, request only that. For a volume, a Story Bible tracks approved facts, proposals and affected scene revisions. Private truth stays separate from what readers have seen. Written fiction, scripts, audio-drama cues, art briefs, comics, interactive fiction and animation each have their own output conventions. If the host cannot research, render or save, the skill says so and returns the useful text, plan or checkpoint instead.
+
+Try: **“Use Co-Writer to draft an opening from my premise. Write in Mexican Spanish, coach me in English, and keep my ending undecided.”** The documentation is English; the manuscript uses the writer’s chosen script, language and regional voice. The router reads only relevant evidence and typically one specialist to save context. The eleven distinct specialists are preserved in [the routing table](references/specialist-router.md). A voice-first fiction edit is adapted from [Siqi Chen’s Humanizer](https://github.com/blader/humanizer); no detector-score claims are made.
+
+## Source tree
+
+```text
+SKILL.md + references/ + assets/    Portable Agent Skill at the GitHub root
+.agents/plugins/marketplace.json    Codex marketplace pointer
+.claude-plugin/marketplace.json     Claude Code marketplace pointer
+plugins/co-writer-codex/           Codex manifest + native skills
+plugins/co-writer-claude/          Claude Code manifest + native skills
+artwork/ + docs/                    README visuals and maintainer notes
+tools/ + .github/                   Contributor checks and CI, not plugin runtime
+```
+
+## Contribute
+
+Read [CONTRIBUTING](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md), and [security](SECURITY.md). Please use original examples and do not submit unpublished manuscripts, secrets, third-party book scans, or copyrighted illustration files. Project credit: **[@vivek0-io](https://github.com/vivek0-io)**. See [LICENSE](LICENSE) and the [third-party notice](THIRD_PARTY_NOTICES.md).

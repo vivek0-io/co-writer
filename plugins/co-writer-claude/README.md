@@ -1,0 +1,3 @@
+# Co-Writer
+
+Co-Writer is a multilingual co-writing plugin for original fiction. Bring an idea, outline or manuscript. The router selects the most relevant of eleven storytelling specialists and guides research, planning, drafting, revision or media preparation. It needs no dedicated CLI, scripts or paid connectors beyond the host. Keep approved canon separate from draft changes. Install from the matching marketplace and choose the namespaced skill in the host.

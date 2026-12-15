@@ -1,0 +1,30 @@
+{
+  "name": "co-writer",
+  "description": "Write original light novels from first idea to reader manuscript, with eleven built-in storytelling specialists.",
+  "author": {
+    "name": "@vivek0-io",
+    "url": "https://github.com/vivek0-io"
+  },
+  "repository": "https://github.com/vivek0-io/co-writer",
+  "skills": "./skills/",
+  "keywords": [
+    "writing",
+    "light-novel",
+    "Hindi",
+    "storytelling",
+    "fiction"
+  ],
+  "interface": {
+    "displayName": "Co-Writer",
+    "shortDescription": "From a rough idea to a finished light novel.",
+    "longDescription": "A multilingual co-writer. Plan, draft, revise, direct media and assemble the reader copy without loading every specialist.",
+    "developerName": "@vivek0-io",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "Use $co-writer:co-writer to turn my rough light-novel idea into a strong opening."
+    ]
+  }
+}

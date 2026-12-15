@@ -1,0 +1,14 @@
+{
+  "name": "vivek-writing",
+  "owner": {
+    "name": "@vivek0-io"
+  },
+  "plugins": [
+    {
+      "name": "co-writer",
+      "source": "./plugins/co-writer-claude",
+      "description": "Multilingual writing and editorial plugin for Claude Code."
+    }
+  ],
+  "description": "Original-fiction writing and editorial tools by Vivek."
+}

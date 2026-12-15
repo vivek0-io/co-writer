@@ -1,0 +1,3 @@
+# Portable Co-Writer
+
+This is one Agent Skill, not a Codex or Claude Code marketplace plug-in. In a host that accepts Agent Skill files, upload the standalone Co-Writer-Agent-Skill.zip (its root contains one co-writer folder). A platform that imports from a repository should receive the published GitHub folder URL for skills/co-writer. The private draft has not created that public path. Use the ZIP now in hosts that expose a compatible skill upload. If a host accepts only instructions, use SKILL.md plus selected English references as knowledge. Feature availability, upload size and network access depend on the host.

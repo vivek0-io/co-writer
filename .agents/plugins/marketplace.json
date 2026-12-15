@@ -1,0 +1,16 @@
+{
+  "name": "vivek-writing",
+  "interface": {
+    "displayName": "Vivek Writing Tools"
+  },
+  "plugins": [
+    {
+      "name": "co-writer",
+      "source": {
+        "source": "local",
+        "path": "./plugins/co-writer-codex"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

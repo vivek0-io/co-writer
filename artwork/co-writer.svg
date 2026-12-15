@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" role="img" aria-labelledby="title desc">
+  <title id="title">Co-Writer</title><desc id="desc">A cream editorial banner with a dark ink title, coral bookmark and a three-layer book illustration.</desc>
+  <rect width="1200" height="330" rx="24" fill="#f6f2e9"/>
+  <path d="M62 69h1076M62 266h1076M760 69v197" fill="none" stroke="#c6bdad" stroke-width="1.5"/>
+  <text x="64" y="108" font-family="monospace" font-weight="bold" font-size="18" letter-spacing="2" fill="#655a4a">THE FICTION WORKBENCH / BY VIVEK0-IO</text>
+  <text x="57" y="211" font-family="Georgia, serif" font-size="106" font-weight="bold" letter-spacing="-5" fill="#22201d">Co-Writer.</text>
+  <text x="66" y="247" font-family="Arial, sans-serif" font-size="22" fill="#473e35">From one idea to a manuscript, in the writer’s language.</text>
+  <g transform="translate(961 164) rotate(-8)">
+    <rect x="-113" y="-67" width="209" height="145" rx="10" fill="#ae9479" stroke="#22201d" stroke-width="2"/>
+    <rect x="-102" y="-76" width="209" height="145" rx="10" fill="#eae0cf" stroke="#22201d" stroke-width="2"/>
+    <rect x="-90" y="-83" width="208" height="145" rx="10" fill="#faf7f0" stroke="#22201d" stroke-width="2"/>
+    <path d="M-56-39h120M-56-19h98M-56 1h114M-56 21h75" stroke="#685d4d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M73-87h27v109L87 12 73 22z" fill="#c75038" stroke="#22201d" stroke-width="2"/>
+  </g>
+  <text x="64" y="298" font-family="monospace" font-size="17" fill="#655a4a">NOVELS / LIGHT NOVELS / SCRIPTS / AUDIO / VISUAL STORIES</text>
+</svg>

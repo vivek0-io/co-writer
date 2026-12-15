@@ -1,0 +1,17 @@
+{
+  "name": "co-writer",
+  "description": "Multilingual fiction co-writer with seven editorial stages, eleven on-demand storytelling specialists, and media handoffs.",
+  "author": {
+    "name": "@vivek0-io",
+    "url": "https://github.com/vivek0-io"
+  },
+  "repository": "https://github.com/vivek0-io/co-writer",
+  "keywords": [
+    "writing",
+    "fiction",
+    "multilingual",
+    "light-novel"
+  ],
+  "icon": "./assets/icon.png",
+  "license": "MIT"
+}

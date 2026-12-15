@@ -1,1 +1,0 @@
-"""Co-Writer regression tests."""
