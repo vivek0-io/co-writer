@@ -59,11 +59,23 @@ Upload the **Agent Skill ZIP** where the host offers Skill upload. For Manus, ch
 
 No separate Co-Writer CLI, API key, or paid connector is bundled or required for the core writing workflow. Each host controls account access, usage limits, filesystem access, search, and media generation. [Codex plan access](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) · [Claude Code plan access](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)
 
-## Try it in one prompt
+## Your first prompt
 
-> A school bell rings for tomorrow's roll call, and my protagonist's brother is missing from it. Draft a short opening in Mexican Spanish. Give editorial notes in English. Don't decide what happened to him yet.
+Open a new session after installation. Paste the line for your host:
 
-Already have a draft? Try: **“Edit only this scene's dialogue. Preserve the clue, the ending, and what each character knows.”** See [example prompts and what to look for](docs/examples.md), including long projects and storyboard-only work.
+**Codex**
+```text
+$co-writer:co-writer A school bell rings for tomorrow's roll call, and one student is missing. Draft a 300-word opening in my chosen language. Do not reveal why the student is missing yet.
+```
+
+**Claude Code**
+```text
+/co-writer:co-writer A school bell rings for tomorrow's roll call, and one student is missing. Draft a 300-word opening in my chosen language. Do not reveal why the student is missing yet.
+```
+
+**Portable Agent Skill:** After importing, select **Co-Writer** in the host's skill picker (if available) and paste the same prompt **without** the command prefix. Name the manuscript language if it isn't clear; for example: “Write the scene in Mexican Spanish and give editorial notes in English.”
+
+Already have a draft? Paste a short excerpt and ask: **“Edit only this scene's dialogue. Preserve the clue, the ending, and what each character knows.”** Directly call `$co-writer:story-plan` or `/co-writer:story-plan` if you specifically want the planning stage; otherwise start with the main skill. See [more prompts and expected results](docs/examples.md).
 
 ## How the workflow fits together
 
