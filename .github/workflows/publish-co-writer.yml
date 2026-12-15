@@ -1,0 +1,62 @@
+name: Publish Co-Writer v1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-co-writer.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: co-writer-release-v1-0-0
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'vivek0-io/co-writer'
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: v1.0.0
+      RELEASE_COMMIT: f2c6e6b0a1e6ae73d6ae3dd96626dc4c8e9d6925
+    steps:
+      - name: Build release assets from the pinned public source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p source meta release/packages
+          git -C source init -q
+          git -C source fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$RELEASE_COMMIT"
+          test "$(git -C source rev-parse FETCH_HEAD)" = "$RELEASE_COMMIT"
+          git -C source archive --format=tar FETCH_HEAD | tar -xf - -C meta
+          git -C source archive --format=zip --prefix=co-writer-1.0.0/ FETCH_HEAD > release/Co-Writer-Source.zip
+          (cd meta/downloads && sha256sum -c SHA256SUMS)
+          cp meta/downloads/Co-Writer-{Codex,Claude,Agent-Skill}.zip release/
+          cp meta/LICENSE meta/THIRD_PARTY_NOTICES.md release/
+          (cd release && sha256sum Co-Writer-{Codex,Claude,Agent-Skill,Source}.zip > SHA256SUMS)
+          cp release/Co-Writer-{Codex,Claude,Agent-Skill,Source}.zip release/LICENSE release/THIRD_PARTY_NOTICES.md release/SHA256SUMS release/packages/
+          cp -r meta/licenses release/packages/
+          (cd release/packages && python3 -m zipfile -c ../Co-Writer-Packages.zip ./*)
+          (cd release && sha256sum Co-Writer-Packages.zip >> SHA256SUMS && sha256sum -c SHA256SUMS)
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          for path in Path('release').glob('*.zip'):
+              with ZipFile(path) as archive:
+                  assert archive.testzip() is None
+                  assert not any('Hindi-Apps' in n or 'Hindi-Agent-Skill' in n for n in archive.namelist())
+          PY
+          git -C source fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git -C source show FETCH_HEAD:.github/release-notes/v1.0.0.md > release/Release-Notes.md
+      - name: Upload draft, check its assets and publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          required='["Co-Writer-Agent-Skill.zip","Co-Writer-Claude.zip","Co-Writer-Codex.zip","Co-Writer-Packages.zip","Co-Writer-Source.zip","LICENSE","SHA256SUMS","THIRD_PARTY_NOTICES.md"]'
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft >/dev/null 2>&1; then
+            echo "A release or draft at this tag already exists. Review it manually."
+            exit 1
+          fi
+          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft --target "$RELEASE_COMMIT" --title "Co-Writer v1.0.0 — First public release" --notes-file release/Release-Notes.md release/Co-Writer-{Agent-Skill,Claude,Codex,Packages,Source}.zip release/LICENSE release/SHA256SUMS release/THIRD_PARTY_NOTICES.md
+          actual=$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets | jq -c '[.assets[].name]|sort')
+          test "$actual" = "$required"
+          gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
