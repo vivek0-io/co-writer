@@ -1,0 +1,23 @@
+name: Feature request
+description: Propose a clearly scoped improvement to a Co-Writer workflow.
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Writing problem
+      description: Describe what you are trying to do and where the current workflow falls short.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: What should change, and what should stay under the writer’s control?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Example and acceptance check
+      description: Use an invented or authorized example. Note alternative approaches and host constraints, if relevant.
