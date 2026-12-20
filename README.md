@@ -2,7 +2,7 @@
 
 <h1 align="center">Co-Writer</h1>
 
-<p align="center"><strong>An open-source writing partner for original fiction.</strong><br />
+<p align="center"><strong>An open-source, multilingual AI writing partner for original fiction.</strong><br />
 Start with one sentence, an outline, or an existing chapter. Keep the final say on voice, canon, and the ending.</p>
 
 <p align="center">
@@ -10,28 +10,20 @@ Start with one sentence, an outline, or an existing chapter. Keep the final say 
   <a href="#install">Install</a> ·
   <a href="docs/examples.md">Try an example</a> ·
   <a href="docs/verification.md">See what was tested</a> ·
-  <a href="CONTRIBUTING.md">Contribute</a>
+  <a href="CONTRIBUTING.md">Contribute</a> ·
+  <a href="https://github.com/vivek0-io/co-writer"><strong>Star Co-Writer ★</strong></a>
 </p>
 
-## What you can do
-
-| If you have… | Ask Co-Writer to… |
-|---|---|
-| **A rough premise** | Turn it into a few story directions, a chapter opening, or a scoped outline. |
-| **An existing draft** | Diagnose a flat scene, tighten dialogue, or continue from the last accepted chapter without changing canon. |
-| **A novel or serial in progress** | Keep track of story facts, open promises, scene revisions, and what the reader actually knows. Assemble only approved chapters. |
-| **A script or visual project** | Write a screenplay or audio-drama script, plan comic panels, or create a cover brief or storyboard. Render only if requested and supported by the host. |
-
-The documentation is English. The manuscript and coaching language can be different. Pick a script, locale, voice, and register as needed. Co-Writer keeps author-only secrets separate from reader-visible facts and opens relevant references on demand instead of reading every book guide for every scene. The portable edition uses the [Agent Skills format](https://agentskills.io/home).
+<p align="center">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue" /></a>
+  <a href="https://github.com/vivek0-io/co-writer/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/vivek0-io/co-writer" /></a>
+  <a href="https://github.com/vivek0-io/co-writer/actions/workflows/validate.yml"><img alt="Co-Writer CI" src="https://github.com/vivek0-io/co-writer/actions/workflows/validate.yml/badge.svg?branch=main" /></a>
+  <a href="https://github.com/vivek0-io/co-writer/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/vivek0-io/co-writer?style=flat" /></a>
+</p>
 
 ## Install
 
-| Edition | Latest release | Use it in |
-|---|---|---|
-| **Codex plugin** | [Codex ZIP](https://github.com/vivek0-io/co-writer/releases/latest/download/Co-Writer-Codex.zip) | Codex CLI with plugin support |
-| **Claude Code plugin** | [Claude ZIP](https://github.com/vivek0-io/co-writer/releases/latest/download/Co-Writer-Claude.zip) | Claude Code |
-| **Portable Agent Skill** | [Agent Skill ZIP](https://github.com/vivek0-io/co-writer/releases/latest/download/Co-Writer-Agent-Skill.zip) | Manus and other hosts with compatible Skill import |
-| **Everything** | [All packages](https://github.com/vivek0-io/co-writer/releases/latest/download/Co-Writer-Packages.zip) · [Public source](https://github.com/vivek0-io/co-writer/releases/latest/download/Co-Writer-Source.zip) | Release archives, license and checksums |
+Pick your host. These commands install a plugin in your host, not a separate Co-Writer CLI.
 
 ### Codex
 
@@ -59,6 +51,13 @@ Upload the **Agent Skill ZIP** where the host offers Skill upload. For Manus, ch
 
 No separate Co-Writer CLI, API key, or paid connector is bundled or required for the core writing workflow. Each host controls account access, usage limits, filesystem access, search, and media generation. [Codex plan access](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) · [Claude Code plan access](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)
 
+| Edition | Latest release | Use it in |
+|---|---|---|
+| **Codex plugin** | [Codex ZIP](https://github.com/vivek0-io/co-writer/releases/latest/download/Co-Writer-Codex.zip) | Codex CLI with plugin support |
+| **Claude Code plugin** | [Claude ZIP](https://github.com/vivek0-io/co-writer/releases/latest/download/Co-Writer-Claude.zip) | Claude Code |
+| **Portable Agent Skill** | [Agent Skill ZIP](https://github.com/vivek0-io/co-writer/releases/latest/download/Co-Writer-Agent-Skill.zip) | Manus and other hosts with compatible Skill import |
+| **Everything** | [All packages](https://github.com/vivek0-io/co-writer/releases/latest/download/Co-Writer-Packages.zip) · [Public source](https://github.com/vivek0-io/co-writer/releases/latest/download/Co-Writer-Source.zip) | Release archives, license and checksums |
+
 ## Your first prompt
 
 Open a new session after installation. Paste the line for your host:
@@ -76,6 +75,17 @@ $co-writer:co-writer A school bell rings for tomorrow's roll call, and one stude
 **Portable Agent Skill:** After importing, select **Co-Writer** in the host's skill picker (if available) and paste the same prompt **without** the command prefix. Name the manuscript language if it isn't clear; for example: “Write the scene in Mexican Spanish and give editorial notes in English.”
 
 Already have a draft? Paste a short excerpt and ask: **“Edit only this scene's dialogue. Preserve the clue, the ending, and what each character knows.”** Directly call `$co-writer:story-plan` or `/co-writer:story-plan` if you specifically want the planning stage; otherwise start with the main skill. See [more prompts and expected results](docs/examples.md).
+
+## What you can do
+
+| If you have… | Ask Co-Writer to… |
+|---|---|
+| **A rough premise** | Turn it into a few story directions, a chapter opening, or a scoped outline. |
+| **An existing draft** | Diagnose a flat scene, tighten dialogue, or continue from the last accepted chapter without changing canon. |
+| **A novel or serial in progress** | Keep track of story facts, open promises, scene revisions, and what the reader actually knows. Assemble only approved chapters. |
+| **A script or visual project** | Write a screenplay or audio-drama script, plan comic panels, or create a cover brief or storyboard. Render only if requested and supported by the host. |
+
+The documentation is English. The manuscript and coaching language can be different. Pick a script, locale, voice, and register as needed. Co-Writer keeps author-only secrets separate from reader-visible facts and opens relevant references on demand instead of reading every book guide for every scene. The portable edition uses the [Agent Skills format](https://agentskills.io/home).
 
 ## How the workflow fits together
 
@@ -131,8 +141,9 @@ Read the [verification guide](docs/verification.md) to reproduce the checks. Sta
 
 You don't need to add a new plugin or change the core workflow:
 
-- **Report a writing edge case:** Use a short, invented example and explain what the assistant should preserve. [Open a writing issue](https://github.com/vivek0-io/co-writer/issues/new?template=skill-feedback.yml).
-- **Improve language coverage:** Add one useful test for dialogue, script, regional voice, or mixed-language text. Start with [acceptance scenarios](assets/acceptance-scenarios.md).
+- **Report a bug:** Use a short, invented example and explain what the assistant should preserve. [Open a bug report](https://github.com/vivek0-io/co-writer/issues/new?template=skill-feedback.yml).
+- **Improve language coverage:** Add one useful test for dialogue, script, regional voice, or mixed-language text. [Submit a language/test case](https://github.com/vivek0-io/co-writer/issues/new?template=language-test-case.yml) or start with [acceptance scenarios](assets/acceptance-scenarios.md).
+- **Propose a feature:** [Explain the writing problem and a useful result](https://github.com/vivek0-io/co-writer/issues/new?template=feature-request.yml).
 - **Test another host:** Try the portable ZIP and share the host, version, what loaded, and what you couldn't verify.
 
 See [contribution and testing guide](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md), and [security reporting](SECURITY.md). Please don't post private manuscripts, full book scans, artwork you don't own, or credentials.
