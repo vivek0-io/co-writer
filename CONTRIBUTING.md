@@ -2,7 +2,13 @@
 
 ## Pick a small first contribution
 
-- **No code:** Report a writing behavior with a short original excerpt, expected output, and actual output. [Use the issue form](https://github.com/vivek0-io/co-writer/issues/new?template=skill-feedback.yml).
+| If you want to… | Start here |
+|---|---|
+| Report a broken install, workflow, or writing result | [Bug report](https://github.com/vivek0-io/co-writer/issues/new?template=skill-feedback.yml) |
+| Suggest a new capability or workflow change | [Feature request](https://github.com/vivek0-io/co-writer/issues/new?template=feature-request.yml) |
+| Improve support for a language, script, or host | [New language or test case](https://github.com/vivek0-io/co-writer/issues/new?template=language-test-case.yml) |
+
+- **No code:** Report a writing behavior with a short original excerpt, expected output, and actual output. [Use the bug form](https://github.com/vivek0-io/co-writer/issues/new?template=skill-feedback.yml).
 - **Language or editorial:** Add a success case and limit case to the [acceptance scenarios](assets/acceptance-scenarios.md). Useful examples include dialogue register, intentional code-switching, RTL rendering, and preserving an untranslated clue.
 - **Host compatibility:** Verify one install or import path. Record host version, how you installed it, which skills appeared, and what you could not test. See [verification](docs/verification.md).
 
@@ -16,7 +22,7 @@
 
 ## Local and host checks
 
-- Run `python3 tools/validate.py` (standard library, maintainer only). CI runs this same static check for pull requests and pushes.
+- Run `python3 tools/validate.py` (standard library, maintainer only). CI runs this same static check for pull requests and pushes. If you changed distribution files, also run `(cd downloads && sha256sum -c SHA256SUMS)`. Do not dispatch the publish workflow to test a PR.
 - **Codex:** in a disposable profile, register this checkout with `codex plugin marketplace add .`; install `co-writer@vivek-writing`. Verify that the router, seven stages and eleven specialist entries appear. Do not change your normal configuration unintentionally.
 - **Claude Code:** use `claude plugin validate plugins/co-writer-claude` and then `claude --plugin-dir /absolute/path/to/plugins/co-writer-claude` with the authorized host. The bundled manifest omits a version; the GitHub release is independently tagged. A warning is distinct from failure. Check the namespaced invocation.
 - **Portable:** unzip the published skill or exercise an importer that supports Agent Skills. Confirm one skill folder with SKILL.md, all referenced paths local and readable, and no native manifests or tooling.
