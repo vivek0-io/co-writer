@@ -1,0 +1,30 @@
+name: New language or test case
+description: Suggest a reproducible language, script, editorial, or host-compatibility test.
+title: "[Test case]: "
+body:
+  - type: input
+    id: locale
+    attributes:
+      label: Language, script, locale, and host
+      placeholder: Mexican Spanish, Latin script, Claude Code
+    validations:
+      required: true
+  - type: textarea
+    id: fixture
+    attributes:
+      label: Short fixture or prompt
+      description: Use invented or authorized text; note any meaningful register or code-switching.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Expected behavior and boundary
+      description: Describe one pass case and one boundary (for example, an untranslated clue or author-only fact).
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Observed result or test status
+      description: State what you verified, or say proposed only. Remove credentials and private material.
